@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="./jshullr.png" />
     <title>FP · Splat Viewer</title>
     <link rel="stylesheet" href="./sheet.css" />
     <script type="module" src="./viewer.js"></script>
@@ -12,11 +12,6 @@
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
-        <symbol id="mark" viewBox="0 0 48 48">
-          <path
-            d="M3 13 24 2l21 11-21 11z M3 13v22l21 11 21-11V13 M24 24v22 M10 31l14 7 14-7 M10 24l14 7 14-7 M10 17 31 6 M17 20 38 9"
-          />
-        </symbol>
         <symbol id="folder" viewBox="0 0 24 24">
           <path d="M2 19V5h8l2 3h9v3M2 19l3-8h17l-3 8Z" />
         </symbol>
@@ -48,7 +43,7 @@
         <canvas id="overlay" hidden aria-hidden="true"></canvas>
         <header class="plate">
           <img id="logo" alt="Project logo" hidden /><span id="brand"
-            ><svg><use href="#mark" /></svg>FuzzPhyte</span
+            ><img src="./jshullr.png" alt="" />FuzzPhyte</span
           >
         </header>
         <nav class="plate">
@@ -95,7 +90,46 @@
               <circle cx="12" cy="13" r="4" /></svg
             >Cameras
           </button>
+          <button
+            id="flight"
+            aria-expanded="false"
+            aria-controls="flight-panel"
+            hidden
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 11 21 3 13 21 11 13Z M11 13 21 3" /></svg
+            >Fly
+          </button>
         </div>
+        <section
+          id="flight-panel"
+          class="plate"
+          hidden
+          aria-label="Flight controls"
+        >
+          <div><strong id="pass"></strong><span id="progress"></span></div>
+          <input
+            type="range"
+            id="timeline"
+            min="0"
+            step="0.01"
+            value="0"
+            aria-label="Camera position"
+          />
+          <div>
+            <button id="play" class="accent">Play</button>
+            <button id="stop" title="Return to the view before flight">
+              Return
+            </button>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+        </section>
         <section id="camera-panel" class="plate" hidden>
           <b id="track-count"></b>
           <label

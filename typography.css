@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Preview uses the same sheet typography as the standalone site. */
+body {
+  --sheet-font: "JetBrains Mono", monospace;
+  font-family: var(--sheet-font);
+  font-variant-ligatures: none;
+}
+body
+  :is(
+    .zones,
+    #brand,
+    button,
+    input,
+    select,
+    h1,
+    h2,
+    strong,
+    #drop,
+    #camera-panel small
+  ),
+body input::file-selector-button {
+  font-family: var(--sheet-font);
+}
+body :is(h1, h2, #brand, strong) {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+body h1 {
+  font-size: clamp(19px, min(7vw, 4.1vmin), 40px);
+}
+body #brand {
+  letter-spacing: -0.06em;
+}
+body strong {
+  font-size: 18px;
+}
+body dialog menu button {
+  padding-inline: 10px;
+}
+@media (max-width: 480px) {
+  body strong {
+    font-size: 15px;
+  }
+  body dialog {
+    padding: 14px;
+  }
+  body dialog menu button {
+    padding-inline: 6px;
+  }
+  body nav button {
+    padding-inline: 8px;
+  }
+}

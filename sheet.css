@@ -114,9 +114,12 @@ svg {
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
-#brand svg {
-  width: 36px;
-  height: 36px;
+#brand img {
+  width: 44px;
+  height: 44px;
+  margin-block: -4px;
+  border-radius: 50%;
+  background: white;
 }
 #logo {
   max-width: 150px;
@@ -385,9 +388,10 @@ dialog menu {
     font-size: 0;
     gap: 0;
   }
-  #brand svg {
-    width: 28px;
-    height: 28px;
+  #brand img {
+    width: 34px;
+    height: 34px;
+    margin-block: -3px;
   }
   header {
     padding: 6px;
@@ -514,5 +518,100 @@ dialog menu {
 @media (max-width: 480px) {
   #camera-panel {
     max-height: calc(100% - 120px);
+  }
+}
+.without-flight :is(#flight, #flight-panel) {
+  display: none;
+}
+#flight[aria-expanded="true"] {
+  background: #f6d496;
+  color: var(--ink);
+}
+#flight-panel {
+  bottom: 45px;
+  left: 0;
+  width: min(315px, 100%);
+  padding: 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+#flight-panel div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#flight-panel #pass,
+#progress {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+#flight-panel #timeline {
+  margin: 0;
+  padding: 0;
+  accent-color: #f6d496;
+  cursor: pointer;
+  height: 22px;
+}
+#flight-panel button {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  min-width: 30%;
+  padding: 0 8px;
+}
+#speed {
+  margin: 0;
+  width: 30%;
+  height: 36px;
+  background: var(--blue);
+  padding: 4px;
+}
+#track-note {
+  margin: 8px 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#flight-panel:not([hidden]) + #camera-panel {
+  bottom: 165px;
+  max-height: calc(100% - 235px);
+}
+@media (max-width: 830px) {
+  #tools {
+    top: 44px;
+    bottom: auto;
+  }
+  #flight-panel,
+  #camera-panel {
+    top: 89px;
+    bottom: auto;
+  }
+  #flight-panel:not([hidden]) + #camera-panel {
+    top: 209px;
+    bottom: auto;
+    max-height: calc(100% - 245px);
+  }
+  #tools button {
+    padding-inline: 10px;
+  }
+  #camera-panel,
+  #flight-panel {
+    z-index: 1;
+  }
+}
+@media (max-width: 680px) {
+  #tools {
+    top: 41px;
+  }
+  #flight-panel,
+  #camera-panel {
+    top: 82px;
+  }
+  #flight-panel:not([hidden]) + #camera-panel {
+    top: 202px;
+  }
+  #tools button {
+    padding-inline: 8px;
+  }
+  #return {
+    top: 0;
   }
 }
