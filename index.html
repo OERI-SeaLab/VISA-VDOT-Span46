@@ -1,33 +1,32 @@
 <!doctype html>
-<html lang="en" data-mode="viewer">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" type="image/png" href="./jshullr.png" />
-    <title>FP · Splat Viewer</title>
-    <link rel="stylesheet" href="./sheet.css" />
+<html lang="en" data-mode="viewer"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" type="image/png" href="./jshullr.png">
+    <title>Span 46</title>
+    <link rel="stylesheet" href="./sheet.css">
     <script type="module" src="./viewer.js"></script>
-    <link rel="stylesheet" href="./typography.css" />
+    <link rel="stylesheet" href="./typography.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol id="folder" viewBox="0 0 24 24">
-          <path d="M2 19V5h8l2 3h9v3M2 19l3-8h17l-3 8Z" />
+          <path d="M2 19V5h8l2 3h9v3M2 19l3-8h17l-3 8Z"></path>
         </symbol>
         <symbol id="out" viewBox="0 0 24 24">
-          <path d="M12 3v13m-5-5 5 5 5-5M3 15v6h18v-6" />
+          <path d="M12 3v13m-5-5 5 5 5-5M3 15v6h18v-6"></path>
         </symbol>
         <symbol id="fit" viewBox="0 0 24 24">
-          <path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4M8 12h8m-4-4v8" />
+          <path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4M8 12h8m-4-4v8"></path>
         </symbol>
         <symbol id="expand" viewBox="0 0 24 24">
-          <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" />
+          <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"></path>
         </symbol>
         <symbol id="tune" viewBox="0 0 24 24">
-          <path d="M2 7h5m4 0h11M2 17h11m4 0h5" />
-          <circle cx="9" cy="7" r="2.4" />
-          <circle cx="15" cy="17" r="2.4" />
+          <path d="M2 7h5m4 0h11M2 17h11m4 0h5"></path>
+          <circle cx="9" cy="7" r="2.4"></circle>
+          <circle cx="15" cy="17" r="2.4"></circle>
         </symbol>
       </defs>
     </svg>
@@ -40,82 +39,43 @@
       </div>
       <section id="viewport" aria-label="3D Gaussian splat">
         <div id="stage"></div>
-        <canvas id="overlay" hidden aria-hidden="true"></canvas>
+        <canvas id="overlay" hidden="" aria-hidden="true"></canvas>
         <header class="plate">
-          <img id="logo" alt="Project logo" hidden /><span id="brand"
-            ><img src="./jshullr.png" alt="" />FuzzPhyte</span
-          >
+          <img id="logo" alt="VISA / ODU" src="./logo.png" fetchpriority="high"><span id="brand" hidden="">VISA / ODU</span>
         </header>
         <nav class="plate">
-          <button data-open title="Choose a local file">
-            <svg><use href="#folder" /></svg>Open<span class="long"> file</span>
+          <button data-open="" title="Choose a local file">
+            <svg><use href="#folder"></use></svg>Open<span class="long"> file</span>
           </button>
-          <button
-            id="settings"
-            class="author"
-            aria-label="Sheet settings"
-            title="Sheet settings"
-          >
-            <svg><use href="#tune" /></svg>
+          <button id="settings" class="author" aria-label="Sheet settings" title="Sheet settings">
+            <svg><use href="#tune"></use></svg>
           </button>
           <button id="export" class="author accent">
-            <svg><use href="#out" /></svg>Export site
+            <svg><use href="#out"></use></svg>Export site
           </button>
         </nav>
-        <input id="file" type="file" accept=".ply,.zip" hidden />
-        <section id="welcome">
-          <div id="diagram" aria-hidden="true"></div>
-          <h1>Drop a Gaussian PLY</h1>
-          <p>or a Unity web package (.zip)</p>
-          <button data-open class="primary">
-            <svg><use href="#folder" /></svg>Choose file
-          </button>
-          <small>Local preview · No upload</small>
-        </section>
+        <input id="file" type="file" accept=".ply,.zip" hidden="">
+        <section id="welcome" role="status"><h1>Loading a Gaussian PLY…</h1></section>
         <div id="tools" class="plate">
           <button id="reset" title="Reset view (R)" aria-label="Reset view">
-            <svg><use href="#fit" /></svg>
+            <svg><use href="#fit"></use></svg>
           </button>
           <button id="fullscreen" title="Full screen" aria-label="Full screen">
-            <svg><use href="#expand" /></svg>
+            <svg><use href="#expand"></use></svg>
           </button>
-          <button
-            id="cameras"
-            aria-pressed="false"
-            aria-controls="camera-panel"
-            hidden
-          >
+          <button id="cameras" aria-pressed="false" aria-controls="camera-panel" hidden="">
             <svg viewBox="0 0 24 24">
-              <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
-              <circle cx="12" cy="13" r="4" /></svg
-            >Cameras
+              <path d="M2 7h5l2-3h6l2 3h5v13H2z"></path>
+              <circle cx="12" cy="13" r="4"></circle></svg>Cameras
           </button>
-          <button
-            id="flight"
-            aria-expanded="false"
-            aria-controls="flight-panel"
-            hidden
-          >
+          <button id="flight" aria-expanded="false" aria-controls="flight-panel" hidden="">
             <svg viewBox="0 0 24 24">
-              <path d="M3 11 21 3 13 21 11 13Z M11 13 21 3" /></svg
-            >Fly
+              <path d="M3 11 21 3 13 21 11 13Z M11 13 21 3"></path></svg>Fly
           </button>
         </div>
-        <section
-          id="flight-panel"
-          class="plate"
-          hidden
-          aria-label="Flight controls"
-        >
+        <section id="flight-panel" class="plate" hidden="" aria-label="Flight controls">
           <div><strong id="pass"></strong><span id="progress"></span></div>
-          <input
-            type="range"
-            id="timeline"
-            min="0"
-            step="0.01"
-            value="0"
-            aria-label="Camera position"
-          />
+          <input type="range" id="timeline" min="0" step="0.01" value="0" aria-label="Camera position">
           <div>
             <button id="play" class="accent">Play</button>
             <button id="stop" title="Return to the view before flight">
@@ -124,61 +84,48 @@
             <select id="speed" aria-label="Playback speed">
               <option value="0.25">0.25×</option>
               <option value="0.5">0.5×</option>
-              <option value="1" selected>1×</option>
+              <option value="1" selected="">1×</option>
               <option value="2">2×</option>
               <option value="4">4×</option>
             </select>
           </div>
         </section>
-        <section id="camera-panel" class="plate" hidden>
+        <section id="camera-panel" class="plate" hidden="">
           <b id="track-count"></b>
-          <label
-            ><input type="checkbox" id="flow" checked /> Path and
-            direction</label
-          >
-          <label
-            >Icon size
-            <input
-              id="icon-size"
-              type="range"
-              min=".4"
-              max="2"
-              value="1"
-              step=".1"
-          /></label>
+          <label><input type="checkbox" id="flow" checked=""> Path and
+            direction</label>
+          <label>Icon size
+            <input id="icon-size" type="range" min=".4" max="2" value="1" step=".1"></label>
           <button id="frame-track">Frame camera layout</button>
           <small>Shift-click a center to select</small>
-          <button class="accent" id="visit" hidden></button>
+          <button class="accent" id="visit" hidden=""></button>
         </section>
         <footer class="plate">
           <div class="caption">
-            <span id="organization">FP / SPLAT VIEWER</span
-            ><button id="fold" title="Toggle title block" aria-expanded="true">
+            <span id="organization">VISA / ODU</span><button id="fold" title="Toggle title block" aria-expanded="true">
               −
             </button>
           </div>
           <div class="details">
             <div class="row">
               <div>
-                <small>Drawing title</small
-                ><strong id="title">Untitled model</strong>
+                <small>Drawing title</small><strong id="title">Span 46</strong>
               </div>
               <div><small>Sheet</small><strong id="sheet">01</strong></div>
             </div>
             <div class="row">
-              <div><small>Gaussians</small><span id="count">—</span></div>
-              <div><small>File size</small><span id="bytes">—</span></div>
+              <div><small>Gaussians</small><span id="count">873,324</span></div>
+              <div><small>File size</small><span id="bytes">48.9 MB</span></div>
             </div>
             <div class="legend">
-              <span>Orbit <b>Drag</b></span
-              ><span>Pan <b>Right drag</b></span
-              ><span>Zoom <b>Scroll</b></span>
+              <span>Orbit <b>Drag</b></span><span>Pan <b>Right drag</b></span><span>Zoom <b>Scroll</b></span>
             </div>
           </div>
         </footer>
-        <div id="drop" hidden>Release to open</div>
-        <output id="notice" role="status" hidden></output>
+        <div id="drop" hidden="">Release to open</div>
+        <output id="notice" role="status" hidden=""></output>
       </section>
     </main>
-  </body>
-</html>
+  
+
+</body></html>
