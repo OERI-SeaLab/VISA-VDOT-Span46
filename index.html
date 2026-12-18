@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-mode="viewer">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>FP · Splat Viewer</title>
+    <link rel="stylesheet" href="./sheet.css" />
+    <script type="module" src="./viewer.js"></script>
+    <link rel="stylesheet" href="./typography.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="mark" viewBox="0 0 48 48">
+          <path
+            d="M3 13 24 2l21 11-21 11z M3 13v22l21 11 21-11V13 M24 24v22 M10 31l14 7 14-7 M10 24l14 7 14-7 M10 17 31 6 M17 20 38 9"
+          />
+        </symbol>
+        <symbol id="folder" viewBox="0 0 24 24">
+          <path d="M2 19V5h8l2 3h9v3M2 19l3-8h17l-3 8Z" />
+        </symbol>
+        <symbol id="out" viewBox="0 0 24 24">
+          <path d="M12 3v13m-5-5 5 5 5-5M3 15v6h18v-6" />
+        </symbol>
+        <symbol id="fit" viewBox="0 0 24 24">
+          <path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4M8 12h8m-4-4v8" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" />
+        </symbol>
+        <symbol id="tune" viewBox="0 0 24 24">
+          <path d="M2 7h5m4 0h11M2 17h11m4 0h5" />
+          <circle cx="9" cy="7" r="2.4" />
+          <circle cx="15" cy="17" r="2.4" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="board">
+      <div class="zones" aria-hidden="true">
+        <b>01</b><b>02</b><b>03</b><b>04</b><b>05</b><b>06</b>
+      </div>
+      <div class="zones side" aria-hidden="true">
+        <b>A</b><b>B</b><b>C</b><b>D</b>
+      </div>
+      <section id="viewport" aria-label="3D Gaussian splat">
+        <div id="stage"></div>
+        <canvas id="overlay" hidden aria-hidden="true"></canvas>
+        <header class="plate">
+          <img id="logo" alt="Project logo" hidden /><span id="brand"
+            ><svg><use href="#mark" /></svg>FuzzPhyte</span
+          >
+        </header>
+        <nav class="plate">
+          <button data-open title="Choose a local file">
+            <svg><use href="#folder" /></svg>Open<span class="long"> file</span>
+          </button>
+          <button
+            id="settings"
+            class="author"
+            aria-label="Sheet settings"
+            title="Sheet settings"
+          >
+            <svg><use href="#tune" /></svg>
+          </button>
+          <button id="export" class="author accent">
+            <svg><use href="#out" /></svg>Export site
+          </button>
+        </nav>
+        <input id="file" type="file" accept=".ply,.zip" hidden />
+        <section id="welcome">
+          <div id="diagram" aria-hidden="true"></div>
+          <h1>Drop a Gaussian PLY</h1>
+          <p>or a Unity web package (.zip)</p>
+          <button data-open class="primary">
+            <svg><use href="#folder" /></svg>Choose file
+          </button>
+          <small>Local preview · No upload</small>
+        </section>
+        <div id="tools" class="plate">
+          <button id="reset" title="Reset view (R)" aria-label="Reset view">
+            <svg><use href="#fit" /></svg>
+          </button>
+          <button id="fullscreen" title="Full screen" aria-label="Full screen">
+            <svg><use href="#expand" /></svg>
+          </button>
+          <button
+            id="cameras"
+            aria-pressed="false"
+            aria-controls="camera-panel"
+            hidden
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+              <circle cx="12" cy="13" r="4" /></svg
+            >Cameras
+          </button>
+        </div>
+        <section id="camera-panel" class="plate" hidden>
+          <b id="track-count"></b>
+          <label
+            ><input type="checkbox" id="flow" checked /> Path and
+            direction</label
+          >
+          <label
+            >Icon size
+            <input
+              id="icon-size"
+              type="range"
+              min=".4"
+              max="2"
+              value="1"
+              step=".1"
+          /></label>
+          <button id="frame-track">Frame camera layout</button>
+          <small>Shift-click a center to select</small>
+          <button class="accent" id="visit" hidden></button>
+        </section>
+        <footer class="plate">
+          <div class="caption">
+            <span id="organization">FP / SPLAT VIEWER</span
+            ><button id="fold" title="Toggle title block" aria-expanded="true">
+              −
+            </button>
+          </div>
+          <div class="details">
+            <div class="row">
+              <div>
+                <small>Drawing title</small
+                ><strong id="title">Untitled model</strong>
+              </div>
+              <div><small>Sheet</small><strong id="sheet">01</strong></div>
+            </div>
+            <div class="row">
+              <div><small>Gaussians</small><span id="count">—</span></div>
+              <div><small>File size</small><span id="bytes">—</span></div>
+            </div>
+            <div class="legend">
+              <span>Orbit <b>Drag</b></span
+              ><span>Pan <b>Right drag</b></span
+              ><span>Zoom <b>Scroll</b></span>
+            </div>
+          </div>
+        </footer>
+        <div id="drop" hidden>Release to open</div>
+        <output id="notice" role="status" hidden></output>
+      </section>
+    </main>
+  </body>
+</html>
