@@ -40,6 +40,10 @@
       <section id="viewport" aria-label="3D Gaussian splat">
         <div id="stage"></div>
         <canvas id="overlay" hidden="" aria-hidden="true"></canvas>
+        <div id="marks" hidden="">
+          <canvas id="mark-lines"></canvas>
+          <div id="mark-labels"></div>
+        </div>
         <header class="plate">
           <img id="logo" alt="VISA / ODU" src="./logo.png" fetchpriority="high"><span id="brand" hidden="">VISA / ODU</span>
         </header>
@@ -54,6 +58,37 @@
             <svg><use href="#out"></use></svg>Export site
           </button>
         </nav>
+        <aside id="inspections" class="plate" hidden="">
+          <div class="layers">
+            <button id="annotations" aria-pressed="false">Annotations</button>
+            <button id="measurements" aria-pressed="false">Measurements</button>
+          </div>
+          <section id="record" hidden="">
+            <div class="browse">
+              <button id="prior" aria-label="Previous inspection">‹</button>
+              <span id="record-index"></span>
+              <button id="following" aria-label="Next inspection">›</button>
+              <button id="hide-record" aria-label="Collapse inspection">
+                −
+              </button>
+            </div>
+            <div id="record-info">
+              <strong id="record-label"></strong>
+              <div id="record-text"></div>
+              <div id="dimensions" hidden="">
+                <button id="units" title="Switch units"></button>
+                <div id="length"></div>
+                <div id="components"></div>
+                <small id="basis"></small>
+              </div>
+              <div class="actions">
+                <button id="locate">Frame</button>
+                <button id="view-a"></button>
+                <button id="view-b"></button>
+              </div>
+            </div>
+          </section>
+        </aside>
         <input id="file" type="file" accept=".ply,.zip" hidden="">
         <section id="welcome" role="status"><h1>Loading a Gaussian PLY…</h1></section>
         <div id="tools" class="plate">
@@ -114,8 +149,8 @@
               <div><small>Sheet</small><strong id="sheet">01</strong></div>
             </div>
             <div class="row">
-              <div><small>Gaussians</small><span id="count">873,324</span></div>
-              <div><small>File size</small><span id="bytes">48.9 MB</span></div>
+              <div><small>Gaussians</small><span id="count">892,424</span></div>
+              <div><small>File size</small><span id="bytes">50.0 MB</span></div>
             </div>
             <div class="legend">
               <span>Orbit <b>Drag</b></span><span>Pan <b>Right drag</b></span><span>Zoom <b>Scroll</b></span>

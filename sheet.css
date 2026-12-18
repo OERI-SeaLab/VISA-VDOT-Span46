@@ -615,3 +615,155 @@ dialog menu {
     top: 0;
   }
 }
+#marks,
+#mark-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 160px;
+  background: #102c4a;
+  color: #65faff;
+  border: 1px solid currentColor;
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.pin.measurements {
+  color: #ffd38b;
+}
+.pin[aria-pressed="true"] {
+  background: #65faff;
+  color: #102c4a;
+}
+.pin.measurements[aria-pressed="true"] {
+  background: #ffd38b;
+}
+#inspections {
+  top: 45px;
+  right: 0;
+  flex-direction: column;
+  font-size: 12px;
+  max-height: calc(100% - 230px);
+  overflow: auto;
+  max-width: 100%;
+}
+#inspections button {
+  min-height: 36px;
+  flex: 1;
+  padding: 0 10px;
+  font-size: 12px;
+}
+#inspections .layers,
+#inspections .browse,
+#inspections .actions {
+  display: flex;
+  align-items: center;
+}
+#inspections button[aria-pressed="true"] {
+  background: #65faff;
+  color: #102c4a;
+}
+#inspections #measurements[aria-pressed="true"] {
+  background: #ffd38b;
+}
+#inspections .browse {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#inspections .browse button {
+  font-size: 18px;
+}
+#inspections button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#record {
+  width: min(300px, 100vw - 40px);
+}
+#record-label,
+#record-text,
+#dimensions {
+  margin: 10px 13px;
+  overflow-wrap: anywhere;
+}
+#record-label {
+  white-space: normal;
+  font-size: 16px;
+}
+#record-text {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  max-height: 100px;
+  overflow: auto;
+}
+#dimensions {
+  color: #ffd38b;
+  line-height: 1.6;
+}
+#length {
+  font-size: 17px;
+}
+#components {
+  font-size: 11px;
+  clear: both;
+}
+#basis {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+#inspections #units {
+  float: right;
+  border: 1px solid var(--line);
+  min-height: 25px;
+  font-size: 11px;
+}
+.actions {
+  border-top: 1px solid var(--line);
+}
+#share-note {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 8px;
+}
+@media (max-width: 830px) {
+  #inspections {
+    top: 90px;
+    max-height: 42vh;
+  }
+  #flight-panel,
+  #camera-panel {
+    z-index: 2;
+  }
+}
+@media (max-width: 680px) {
+  #inspections {
+    top: 83px;
+  }
+  #inspections button {
+    min-height: 32px;
+  }
+  #return {
+    top: 42px;
+    right: 0;
+    left: auto;
+    transform: none;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 510px) {
+  #inspections {
+    max-height: calc(100% - 130px);
+  }
+}
